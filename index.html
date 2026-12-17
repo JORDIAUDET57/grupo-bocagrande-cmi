@@ -84,7 +84,7 @@ button:disabled{opacity:.6;cursor:wait}
 (()=>{
 const K='bg-cmi-k';
 async function open_(pw){
-  const buf=new Uint8Array(await (await fetch('d.bin?v=ac556bae',{cache:'no-store'})).arrayBuffer());
+  const buf=new Uint8Array(await (await fetch('d.bin?v=45189c28',{cache:'no-store'})).arrayBuffer());
   const salt=buf.slice(0,16),iv=buf.slice(16,28),ct=buf.slice(28);
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
